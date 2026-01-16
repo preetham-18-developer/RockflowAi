@@ -1,0 +1,16 @@
+{
+    "name": "RoleFlow AI",
+    "short_name": "RoleFlow",
+    "description": "Premium PDF Intelligence Workspace",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#000000",
+    "theme_color": "#e50914",
+    "icons": [
+        {
+            "src": "/favicon.ico",
+            "sizes": "any",
+            "type": "image/x-icon"
+        }
+    ]
+}

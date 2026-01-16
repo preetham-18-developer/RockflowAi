@@ -1,0 +1,707 @@
+@import "tailwindcss";
+
+:root {
+  /* Premium Netflix-Inspired Color Palette */
+  --background: #000000;
+  --background-elevated: #0a0a0a;
+  --surface: #141414;
+  --surface-elevated: #1f1f1f;
+  --surface-hover: #2a2a2a;
+
+  /* Premium Text Colors */
+  --foreground: #e5e5e5;
+  --foreground-muted: #a3a3a3;
+  --foreground-subtle: #737373;
+
+  /* Netflix-Inspired Red Accents */
+  --netflix-red: #e50914;
+  --netflix-red-dark: #b20710;
+  --netflix-red-light: #f40612;
+
+  /* Premium Gold Accents */
+  --gold-primary: #d4af37;
+  --gold-accent: #ffd700;
+  --gold-light: #f4e5c2;
+  --gold-dark: #b8860b;
+
+  /* Maroon Accents - Toned Down for Premium Feel */
+  --maroon-primary: #6b0000;
+  --maroon-accent: #7d1f1f;
+  --maroon-light: #a01030;
+  --maroon-dark: #3d0008;
+
+  /* Premium Gradients */
+  --gradient-netflix: linear-gradient(135deg, #000000 0%, #1a0000 50%, #000000 100%);
+  --gradient-gold: linear-gradient(135deg, #d4af37 0%, #ffd700 100%);
+  --gradient-maroon: linear-gradient(135deg, #6b0000 0%, #a01030 100%);
+  --gradient-surface: linear-gradient(180deg, #141414 0%, #0a0a0a 100%);
+  --gradient-overlay: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+
+  /* Professional Theme - Dark Green with White Text */
+  --professional-bg: #0a1810;
+  --professional-bg-elevated: #0d1f16;
+  --professional-surface: #0f2419;
+  --professional-surface-elevated: #12291d;
+  --professional-surface-hover: #15332 2;
+
+  /* Professional Green Accents */
+  --professional-green-primary: #047857;
+  --professional-green-accent: #10b981;
+  --professional-green-light: #34d399;
+  --professional-green-dark: #065f46;
+  --professional-green-glow: rgba(16, 185, 129, 0.15);
+
+  /* Professional Text Colors */
+  --professional-text-primary: #ffffff;
+  --professional-text-secondary: #d1fae5;
+  --professional-text-muted: #86efac;
+  --professional-text-subtle: #6ee7b7;
+
+  /* Professional Gradients */
+  --professional-gradient-primary: linear-gradient(135deg, #0a1810 0%, #0f2419 50%, #0a1810 100%);
+  --professional-gradient-green: linear-gradient(135deg, #047857 0%, #10b981 100%);
+  --professional-gradient-card: linear-gradient(180deg, #0f2419 0%, #0a1810 100%);
+
+  /* Professional Shadows & Glows */
+  --professional-shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.7);
+  --professional-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.8), 0 2px 4px -2px rgba(0, 0, 0, 0.8);
+  --professional-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.9), 0 4px 6px -4px rgba(0, 0, 0, 0.9);
+  --professional-glow: 0 0 20px rgba(16, 185, 129, 0.3);
+  --professional-glow-strong: 0 0 30px rgba(16, 185, 129, 0.5);
+
+  /* Premium Shadows & Glows */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.6), 0 2px 4px -2px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.7), 0 4px 6px -4px rgba(0, 0, 0, 0.7);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.8), 0 8px 10px -6px rgba(0, 0, 0, 0.8);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.9);
+
+  /* Premium Glows */
+  --glow-netflix: 0 0 30px rgba(229, 9, 20, 0.4);
+  --glow-netflix-strong: 0 0 40px rgba(229, 9, 20, 0.6);
+  --glow-gold: 0 0 20px rgba(212, 175, 55, 0.3);
+  --glow-gold-strong: 0 0 30px rgba(255, 215, 0, 0.5);
+  --glow-maroon: 0 0 20px rgba(107, 0, 0, 0.25);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(20, 20, 20, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Premium Animation Keyframes */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes glow {
+
+  0%,
+  100% {
+    filter: drop-shadow(0 0 10px rgba(229, 9, 20, 0.3));
+  }
+
+  50% {
+    filter: drop-shadow(0 0 20px rgba(229, 9, 20, 0.6));
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Utility Animation Classes */
+.animate-fadeIn {
+  animation: fadeIn 0.4s ease-out;
+}
+
+.animate-slideInUp {
+  animation: slideInUp 0.4s ease-out;
+}
+
+.animate-slideInDown {
+  animation: slideInDown 0.4s ease-out;
+}
+
+.animate-slideInLeft {
+  animation: slideInLeft 0.4s ease-out;
+}
+
+.animate-slideInRight {
+  animation: slideInRight 0.4s ease-out;
+}
+
+.animate-scaleIn {
+  animation: scaleIn 0.3s ease-out;
+}
+
+.animate-pulse {
+  animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s linear infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Premium Fast Transitions - Netflix-style Snappy Feel */
+* {
+  transition-property: color, background-color, border-color, transform, opacity, box-shadow, filter;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Slower transitions for specific elements that need more luxurious feel */
+.transition-slow {
+  transition-duration: 300ms;
+}
+
+.transition-medium {
+  transition-duration: 200ms;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Premium Body Styling */
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+/* Premium Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--netflix-red);
+  border-radius: 4px;
+  transition: background 150ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--netflix-red-light);
+}
+
+/* Premium Selection Styling */
+::selection {
+  background: var(--netflix-red);
+  color: var(--foreground);
+}
+
+::-moz-selection {
+  background: var(--netflix-red);
+  color: var(--foreground);
+}
+
+/* Hide Next.js development indicator */
+nextjs-portal {
+  display: none !important;
+}
+
+#__next-build-watcher {
+  display: none !important;
+}
+
+/* Premium Focus Styles */
+*:focus-visible {
+  outline: 2px solid var(--netflix-red);
+  outline-offset: 2px;
+}
+
+/* Netflix-style Glass Cards */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+/* Premium Gradient Text */
+.gradient-text {
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Netflix-style Hover Scale */
+.hover-scale {
+  transform: scale(1);
+  will-change: transform;
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Skeleton Loading */
+.skeleton {
+  background: linear-gradient(90deg,
+      var(--surface) 0%,
+      var(--surface-elevated) 50%,
+      var(--surface) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+
+/* Premium Button Ripple Effect */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.ripple:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Performance Optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+.gpu-accelerated {
+  transform: translateZ(0);
+  -webkit-transform: translateZ(0);
+}
+
+/* Prevent layout shift */
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ===================================================================
+   RESPONSIVE DESIGN - COMPREHENSIVE MEDIA QUERIES
+   =================================================================== */
+
+/* Mobile Devices (< 640px - Phones) */
+@media (max-width: 639px) {
+
+  /* Typography adjustments for mobile */
+  body {
+    font-size: 14px;
+  }
+
+  h1,
+  .text-5xl,
+  .text-6xl {
+    font-size: 2rem !important;
+    line-height: 1.2 !important;
+  }
+
+  h2,
+  .text-4xl {
+    font-size: 1.75rem !important;
+  }
+
+  h3,
+  .text-3xl {
+    font-size: 1.5rem !important;
+  }
+
+  h4,
+  .text-2xl {
+    font-size: 1.25rem !important;
+  }
+
+  .text-xl {
+    font-size: 1.125rem !important;
+  }
+
+  /* Container and spacing optimizations */
+  .container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Card layouts - always stack on mobile */
+  [class*="grid-cols-"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Reduce padding for mobile */
+  .p-6 {
+    padding: 1rem !important;
+  }
+
+  .p-8 {
+    padding: 1.5rem !important;
+  }
+
+  .px-6 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .py-6 {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
+  }
+
+  /* Button optimizations for touch */
+  button,
+  .button {
+    min-height: 44px;
+    /* iOS recommended touch target */
+    padding: 0.75rem 1.5rem;
+  }
+
+  /* Form inputs for touch */
+  input,
+  textarea,
+  select {
+    min-height: 44px;
+    font-size: 16px;
+    /* Prevents iOS zoom on focus */
+  }
+
+  /* Reduce blur effects for mobile performance */
+  [class*="blur-"] {
+    display: none;
+    /* Hide heavy blur backgrounds on mobile */
+  }
+
+  [class*="backdrop-filter"],
+  [class*="backdrop-blur"] {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Optimize glassmorphism for mobile */
+  .glass-card {
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* Navigation and sidebar adjustments */
+  aside,
+  [role="complementary"] {
+    width: 100% !important;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+  }
+
+  /* Scrollbar - thinner on mobile */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  /* Reduce animations on mobile for performance */
+  .animate-float,
+  .animate-pulse {
+    animation: none;
+  }
+
+  /* Max widths for readability */
+  .max-w-4xl,
+  .max-w-5xl,
+  .max-w-6xl {
+    max-width: 100% !important;
+  }
+
+  /* Gap reductions */
+  .gap-8 {
+    gap: 1rem !important;
+  }
+
+  .gap-6 {
+    gap: 0.75rem !important;
+  }
+
+  /* Ensure no horizontal scroll */
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Tablet Devices (640px - 1024px - iPads/Small Laptops) */
+@media (min-width: 640px) and (max-width: 1023px) {
+
+  /* Typography for tablet */
+  h1,
+  .text-5xl,
+  .text-6xl {
+    font-size: 2.5rem !important;
+    line-height: 1.2 !important;
+  }
+
+  h2,
+  .text-4xl {
+    font-size: 2rem !important;
+  }
+
+  .text-xl {
+    font-size: 1.25rem !important;
+  }
+
+  /* Container optimizations */
+  .container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+
+  /* Optimize 3-column grids for tablet */
+  [class*="grid-cols-3"] {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+
+  /* Moderate blur for better performance */
+  [class*="blur-"] {
+    filter: blur(80px) !important;
+  }
+
+  /* Button sizing */
+  button,
+  .button {
+    min-height: 42px;
+  }
+
+  /* Form inputs */
+  input,
+  textarea,
+  select {
+    min-height: 42px;
+  }
+
+  /* Sidebar should be full on tablet */
+  aside {
+    width: 100%;
+  }
+}
+
+/* Laptop Devices (1024px - 1440px - Standard Laptops) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+
+  /* Standard desktop experience at this breakpoint */
+  .container {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Typography is standard */
+  h1,
+  .text-6xl {
+    font-size: 3.75rem;
+  }
+
+  /* Optimal spacing */
+  .gap-8 {
+    gap: 2rem;
+  }
+}
+
+/* Desktop & Large Monitors (> 1440px) */
+@media (min-width: 1440px) {
+
+  /* Prevent over-stretching on large screens */
+  .container {
+    max-width: 1536px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* Content max widths */
+  .max-w-4xl {
+    max-width: 56rem;
+  }
+
+  .max-w-5xl {
+    max-width: 64rem;
+  }
+
+  /* Slightly larger typography for large screens */
+  h1,
+  .text-6xl {
+    font-size: 4rem;
+  }
+
+  /* Enhanced visual effects on powerful displays */
+  .hover-scale:hover {
+    transform: scale(1.06);
+  }
+}
+
+/* Landscape orientation fixes for tablets/phones */
+@media (max-width: 1024px) and (orientation: landscape) {
+
+  /* Reduce vertical spacing in landscape */
+  .min-h-screen {
+    min-height: auto !important;
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+
+  /* Stack cards in landscape on tablets */
+  .grid-cols-2 {
+    grid-template-columns: 1fr !important;
+  }
+}
